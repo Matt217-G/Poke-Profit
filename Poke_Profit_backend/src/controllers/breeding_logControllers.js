@@ -39,3 +39,22 @@ export const postBreedingLogs = async (req, res) => {
 
   return res.status(201).json(data);
 };
+
+export const PutBreedingLogs = async (req, res) => {
+  const { id } = req.params;
+  const { data, error } = await supabase
+
+    .from("breeding_logs")
+    .update(req.body)
+    .eq("id", id)
+    .select();
+
+  if (error) {
+    return res.status(500).json({ error: error.message });
+  }
+  if (data.length === 0) {
+    return res.status(404).json({ error: "Logs not found" });
+  }
+
+  return res.status(200).json(data);
+};
