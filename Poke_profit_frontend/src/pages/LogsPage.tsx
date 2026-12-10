@@ -13,7 +13,12 @@ function LogsPage() {
     <div className="p-6">
       <h1 className="text-4xl font-bold text-blue-500">Poke Profit</h1>
       {logs.map((log) => (
-        <LogCard key={log.id} species={log.species} status={log.status} />
+        <LogCard
+          key={log.id}
+          id={log.id}
+          species={log.species}
+          status={log.status}
+        />
       ))}
     </div>
   );
