@@ -18,6 +18,10 @@ function LogsPage() {
           id={log.id}
           species={log.species}
           status={log.status}
+          intent={log.intent}
+          p1_cost={log.p1_cost}
+          p2_cost={log.p2_cost}
+          sell_price={log.sell_price}
         />
       ))}
     </div>

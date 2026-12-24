@@ -4,6 +4,10 @@ type Log = {
   id: number;
   species: string;
   status: string;
+  intent: string | null;
+  p1_cost: number;
+  p2_cost: number;
+  sell_price: number | null;
 };
 
 type LogStore = {
